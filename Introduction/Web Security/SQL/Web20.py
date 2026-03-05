@@ -44,4 +44,4 @@ while True:
     else:
         break
 
-print(hexToASCII(result))
+print(bytes.fromhex(result).decode('utf-8'))

