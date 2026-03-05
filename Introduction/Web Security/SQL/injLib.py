@@ -39,7 +39,3 @@ class Inj:
         url = self.base_url + 'time'
         response = self._do_raw_req(url, query)
         return response['result'], response['sql_error']
-
-inj = Inj('http://web-17.challs.olicyber.it')
-response, error = inj.blind("1' AND (SELECT 1 WHERE 1=1)='1")
-print(response)
