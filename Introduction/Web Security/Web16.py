@@ -34,4 +34,7 @@ if flag:
 else:
     for tag in soup.find_all('a'):
         links.add(tag.get('href'))
-        print(allLinks(tag))
+        result = allLinks(tag)
+        if result:
+            print(result)
+            break
