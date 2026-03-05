@@ -1,5 +1,4 @@
 import injLib
-import string
 
 def hexToASCII(hexx):
     ascii = ""
