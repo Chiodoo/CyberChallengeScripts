@@ -3,8 +3,8 @@ if(isset($_GET['source'])){
     highlight_file(__FILE__);
     return;
 }
-error_reporting(0);
-$flag = getenv('FLAG');
+error_reporting(1);
+$flag = "flagTrovata";
 ?>
 <html>
 <head>
