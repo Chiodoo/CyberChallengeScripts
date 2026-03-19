@@ -1,16 +1,6 @@
 import injLib
 from time import time
 
-def hexToASCII(hexx):
-    ascii = ""
-
-    for i in range(0, len(hexx), 2):
-        part = hexx[i : i + 2]
-        ch = chr(int(part, 16))
-        ascii += ch
-    
-    return ascii
-
 def tempoDiRispostaMedio():
     
     media = 0
