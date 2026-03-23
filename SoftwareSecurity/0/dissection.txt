@@ -1,0 +1,3 @@
+CCIT{I_c_d3ad_secti0n5}
+
+Ogni pezzo della flag è il nome di una sezione dopo .text
