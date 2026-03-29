@@ -1,0 +1,1 @@
+Basta eseguire la funzione `print_safe_contents()` con pwndbg: `call (int) print_safe_contents()`
