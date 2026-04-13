@@ -6,7 +6,7 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 
-int answer = 42;
+int answer = 0x601078;
 
 int main(int argc, char **argv)
 {

