@@ -1,0 +1,88 @@
+Per spiegare la soluzione bisogna partire dal main:
+
+int __fastcall main(int argc, const char **argv, const char **envp)
+{
+  if ( argc != 2 )
+  {
+    puts("Gimme a nice easter egg and I'll give you a flag in return!");
+    exit(1);
+  }
+  decode_check_password();
+  if ( (unsigned int)((__int64 (__fastcall *)(const char *))check_password)(argv[1]) )
+    puts("Nope");
+  else
+    printf("You have your flag: CCIT{%s}\n", argv[1]);
+  return 0;
+}
+
+Praticamente il problema nasce dal fatto che la funzione check_password è cifrata e viene decifrata a tempo di esecuzione, dopo l'esecuzione di decode_check_password:
+
+__int64 decode_check_password()
+{
+  char v0; // dl
+  __int64 (__fastcall *v1)(__int64); // rax
+  __int64 result; // rax
+  int v3; // [rsp+8h] [rbp-18h]
+  int i; // [rsp+Ch] [rbp-14h]
+  int v5; // [rsp+10h] [rbp-10h]
+  __int64 (__fastcall *v6)(__int64); // [rsp+18h] [rbp-8h]
+
+  v5 = sysconf(30);
+  if ( mprotect((void *)(-v5 & (unsigned __int64)check_password), v5, 7) )
+  {
+    perror("mprotect");
+    exit(1);
+  }
+  v6 = check_password;
+  v3 = 42;
+  for ( i = 0; ; ++i )
+  {
+    result = (unsigned int)i;
+    if ( i >= 376 )
+      break;
+    v0 = v3++;
+    v1 = v6;
+    v6 = (__int64 (__fastcall *)(__int64))((char *)v6 + 1);
+    *(_BYTE *)v1 ^= v0;
+  }
+  return result;
+}
+
+Questa funzione prende ogni byte della funzione e fa uno xor man mano e decoda la funzione, quindi solo dopo l'esecuzione della funzione ci è possibile vedere la funzione check_password decodificata.
+
+Per fare questo su ida ci basta aggiungere un break point sull'istruzione subito successiva a decode_check_password(), quindi sull'istruzione "if ( (unsigned int)((__int64 (__fastcall *)(const char *))check_password)(argv[1]) )" nel main premendo F2.
+
+Poi vado su "Debugger" seleziono il debugger linux locale e poi su "process options" metto un parametro per superare il controllo.
+A questo punto avvio il debugger che si fermerà sul breakpoint impostato, poi doppio click su check_password e ora posso vedere l'assembly decodificato. 
+Per avere una funzione in pseudocodice devo eliminare la "spazzatura" che ida aveva trovato in quella zona dall'analisi statica, quindi seleziono tutta la funzione check_password e premo "u", in questo modo quei byte tornano "undefined" e quindi pronti per essere analizzati di nuovo.
+Quindi ora mi piazzo sull'indirizzo dell'inizio della funzione e premo "c" per forzare l'analisi di IDA che mi tradurrà i byte in assembly.
+Quindi ora sempre sull'indirizzo dell'inizio della funzione premo "p" per creare una nuova funzione.
+
+A questo punto la funzione è pronta, decodificata e il suo pseudocodice è disponibile.
+
+
+__int64 __fastcall check_password(__int64 a1)
+{
+  char v2[72]; // [rsp+10h] [rbp-50h] BYREF
+  unsigned __int64 v3; // [rsp+58h] [rbp-8h]
+
+  v3 = __readfsqword(0x28u);
+  sleep(1u);
+  if ( strlen((const char *)a1) != 10
+    || *(_BYTE *)a1 != 87
+    || *(_BYTE *)(a1 + 1) != 65
+    || *(_BYTE *)(a1 + 2) != 73
+    || *(_BYTE *)(a1 + 3) != 84
+    || *(_BYTE *)(a1 + 4) != 54
+    || *(_BYTE *)(a1 + 5) != 53
+    || *(_BYTE *)(a1 + 6) != 48
+    || *(_BYTE *)(a1 + 7) != 50
+    || *(_BYTE *)(a1 + 8) != 44
+    || *(_BYTE *)(a1 + 9) != 49 )
+  {
+    return 1;
+  }
+  strcpy(v2, "Indeed, read the full story here: https://www.pagetable.com/?p=43");
+  puts(v2);
+  return 0;
+}
