@@ -1,0 +1,7 @@
+======================================== sysconf(n)
+
+- Il parametro 30 corrisponde a _SC_PAGESIZE, quindi sysconf(30) restituisce la dimensione di una pagina di memoria del sistema dove è runnato il programma
+
+======================================= mprotect(address, x, n)
+
+- Il terzo argomento indicca i nuovi permessi della pagina di memoria. Il numero 7 è una maschera di bit (bitmask) generata dalla somma di PROT_READ (1) + PROT_WRITE (2) e PROT_EXEC (4)
