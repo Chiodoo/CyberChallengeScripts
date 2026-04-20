@@ -1,0 +1,17 @@
+La soluzione è
+
+};print(${$strings{4}});//
+
+Il mio input viene salvato tramite una POST in una variabile code e se supera la blacklist allora entra come parametro nella funzione "create_function" che internamente fa una eval().
+
+eval("function nome_casuale() { " . $code . " }");
+
+Quindi se facessi iniziare il mio input con } e lo facessi finire con // allora chiuderei il contesto e potrei scrivere codice arbitrario:
+
+eval("function nome_casuale() { } CODICE; // }");
+
+Tra le parole bannate NON ci sta print, quindi posso usare la funzione print, usando il quarto argomento dell'array "strings" a cui accedo tramite parentesi graffe in quanto le quadre sono bannate "$strings{4} = flag". Sto sfruttando lo stesso array che mi definisce le parole bannate, al cui interno c'è proprio la variabile flag che cerco:
+
+$strings = ['eval', 'include', 'require', 'function', 'flag', 'echo'];
+
+Quindi facendo print(${$strings{4}}) sto facendo "print $flag" senza scrivere flag direttamente e risolvo la challenge.
