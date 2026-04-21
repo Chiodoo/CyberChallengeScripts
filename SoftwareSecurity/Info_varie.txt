@@ -5,3 +5,6 @@
 ======================================= mprotect(address, x, n)
 
 - Il terzo argomento indicca i nuovi permessi della pagina di memoria. Il numero 7 è una maschera di bit (bitmask) generata dalla somma di PROT_READ (1) + PROT_WRITE (2) e PROT_EXEC (4)
+
+================================================ Payload per sfruttare le format string
+- payload = b"A"*8 + b" " + b"%p "*20
