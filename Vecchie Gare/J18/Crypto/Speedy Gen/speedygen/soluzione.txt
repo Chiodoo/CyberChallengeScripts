@@ -1,0 +1,35 @@
+FILE E DIRECTORY AGGIUNTE / CREATE DA ME
+
+- messages_decrypted/
+- privkeys/
+- decrypt.sh
+- genkeys_custom.py
+- soluzione.txt
+
+Importante chiarire:
+
+Con "encrypt.sh" sono stati cifrati i messaggi tramite RSA con le chiavi generate dallo script genkeys.py e a noi sono stati forniti:
+
+- I ciphertext
+- Le pubkeys
+- I due script
+- La lista di user in users.txt
+
+Quindi non abbiamo
+- Le privkeys
+- I mess originali
+- La lista di numeri primi usati per la creazione delle chiavi primes.txt
+
+=======================================
+Guardando lo script vediamo che è stato usato lo stesso "p" per la generazione delle chiavi (data la coppia p,q), quindi nella generazione delle chiavi differisce solo il parametro q. Il parametro e viene fornito insieme alla chiave pubblica, quindi a questo punto dobbiamo solo trovare p e q per rompere RSA.
+
+Dato che p è in comune a tutte le chiavi ci basta estrarre N da due chiavi pubbliche che ci sono state fornite e fare il "gcd" di esse per trovare il massimo comun divisore comune (ricordiamoci che N = p * q). A questo punto possiamo trovarci tutti i q dividendo tutti gli N per p:
+  q = pubkey.n // p
+
+e tutti gli altri parametri da p e q.
+
+Allora come viene fatto in genkeys.py posso rigenerare tutte le coppie di chiavi pubbliche e private (mi salvo solo le private).
+
+A questo punto modifico "encrypt.sh" per fare la funzione inversa, quindi creo "decrypt.sh" che mi decifra tutti i messaggi cifrati dandomi il valore della flag:
+
+Hi Daniel, don't reveal this to anybody: ccit{ooooooops_is_gcd_that_faaaaaaaaast?!?}!
