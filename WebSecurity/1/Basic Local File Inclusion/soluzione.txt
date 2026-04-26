@@ -1,0 +1,12 @@
+Ho fatto inspect della pagina per vedere se ci fossero delle esposizioni di file da parte della webapp.
+Vedo che script e css sono esposti tramite la cartella /static e richiamati tramite:
+
+src="/static.php?static_file=bulma.js"
+
+Quindi ho provato a navigare il path per vedere se riuscissi a vedere i file in questione, infatti tramite "http://basiclfi.challs.cyberchallenge.it/static.php?static_file=bulma.js" si riesce a vedere il file "bulma.js".
+
+Allora io navigo il filesystem in questo modo per cercare la flag che so essere nella root:
+
+http://basiclfi.challs.cyberchallenge.it/static.php?static_file=../../../../../../../../../../flag.txt
+
+Mi viene scaricato un file "static.php" con la flag
