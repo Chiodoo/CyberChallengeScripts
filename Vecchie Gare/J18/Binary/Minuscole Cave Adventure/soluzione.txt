@@ -1,0 +1,253 @@
+Nella funzione main possiamo vedere l'array che contiene tutto lo stato della partita:
+
+  parameters[10] = __readgsdword(0x14u);
+  parameters[0] = 0;
+  parameters[1] = "key";
+  parameters[2] = "a key";
+  parameters[3] = 3;
+  parameters[4] = "rock";
+  parameters[5] = "a rock";
+  parameters[6] = 2;
+  parameters[7] = "flag";
+  parameters[8] = "a flag";
+  parameters[9] = 4;
+
+Non mi interessa la decima posizione perchè è il canarino.
+Nella posizione 0 troviamo la posizione attuale del player, mentre nelle altre posizioni troviamo informazioni riguardo alle stanze, come l'oggetto che contengono.
+
+
+0 --> Wooden bridge
+1 --> Castle entrance
+2 --> Lake
+3 --> Armory
+4 --> Treasure room
+
+Guardando l'array vediamo che in parameters[3], quindi nella stanza numero 3 ci sia una chiave, e così via
+
+Tramite l'analisi con IDA e il flow del programma, vedo che esiste una quarta stanza:
+
+data:00005060 ; Room rooms[4]
+.data:00005060 rooms           dd offset aWoodenBridge ; DATA XREF: go+24↑o
+.data:00005060                                         ; print_room_description+24↑o
+.data:00005060                                         ; "Wooden bridge"
+.data:00005064 off_5064        dd offset aYouReStandingO ; DATA XREF: examine+A3↑o
+.data:00005064                                         ; "You're standing on a wooden bridge, and"...
+.data:00005068                 dd 1
+.data:0000506C                 dd 2
+.data:00005070                 dd 0FFFFFFFFh
+.data:00005074                 dd 0FFFFFFFFh
+.data:00005078                 Room <offset aCastleEntrance, offset aYouAreAtTheEnt, 0FFFFFFFFh, \ ; "Castle entrance"
+.data:00005078                       0FFFFFFFFh, 3, 0> ; "You are at the entrance of the castle; "...
+.data:00005090                 dd offset aLake         ; "Lake"
+.data:00005094                 dd offset aYouAreOnTheEdg ; "You are on the edge of a beautiful lake"...
+.data:00005098                 dd 0FFFFFFFFh
+.data:0000509C                 dd 0FFFFFFFFh
+.data:000050A0                 dd 0
+.data:000050A4                 dd 0FFFFFFFFh
+.data:000050A8                 dd offset aArmory       ; "Armory"
+.data:000050AC                 dd offset aTheArmoryIsADa ; "The armory is a dark and dusty room. De"...
+.data:000050B0                 dd 0FFFFFFFFh
+.data:000050B4                 dd 1
+.data:000050B8                 dd 0FFFFFFFFh
+.data:000050BC                 dd 0FFFFFFFFh
+.data:000050C0                 dd offset aTreasureRoom ; "Treasure room"
+.data:000050C4                 dd offset aYouAreInAnUnex ; "You are in an unexisting room (WAT?!?)."
+.data:000050C8                 dd 0FFFFFFFFh
+.data:000050CC                 dd 0FFFFFFFFh
+.data:000050D0                 dd 0FFFFFFFFh
+.data:000050D4                 dd 0FFFFFFFFh
+
+Ho creato la struct "Room" fatta in questo modo:
+
+struct Room
+{
+  char *name;
+  char *description;
+  int north_exit;
+  int west_exit;
+  int east_exit;
+  int south_exit;
+};
+
+Dove se la direzione è uguale  0FFFFFFFFh allora è inaccessibile, invece se è uguale ad un numero da 0 a 3 è accessibile, indicando in quale stanza si va seguendo quella direzione.
+
+0 --> Wooden bridge
+1 --> Castle entrance
+2 --> Lake
+3 --> Armory
+
+Vediamo che oltre le prime 4 stanze raggiungibili esiste una quinta stanza chiamata "Treasure room" con dentro la flag probabilmente e non raggiungibile da nessuna altra stanza:
+
+4 --> Treasure room
+
+=====================
+
+Il gioco ti permette di salvare una partita su un file e ricaricarla quando vuoi e continuare da quella.
+
+Capisco che quindi bisogna fare in modo di creare un salvataggio custom per poter "continuare" la partita da dentro la "Treasure room"
+
+Nella funzione "go" infatti viene creato un parametro v3 che se "> 0" identifica la nuova stanza dove si è andati rispetto a quella attuale e lo assegna al primo elemento dell'array "parameters" quindi proprio alla posizione attuale.
+
+===============
+
+Ora guardiamo la funzione save:
+
+unsigned int __cdecl save(int *array_parametri, int a2, const char *fileName)
+{
+  int checksum; // [esp+18h] [ebp-30h]
+  int i; // [esp+1Ch] [ebp-2Ch]
+  int file; // [esp+20h] [ebp-28h]
+  int buf; // [esp+24h] [ebp-24h] BYREF
+  int stanza_corrente; // [esp+28h] [ebp-20h]
+  _DWORD current_object_in_rooms[4]; // [esp+2Ch] [ebp-1Ch]
+  unsigned int v10; // [esp+3Ch] [ebp-Ch]
+
+  v10 = __readgsdword(0x14u);
+  if ( *fileName )
+  {
+    printf("Saving to: %s\n", fileName);
+    file = open(fileName, 65, 384);
+    if ( file >= 0 )
+    {
+      buf = -870790120;                         // Occupa 4 byte
+      stanza_corrente = *array_parametri;
+      checksum = stanza_corrente;
+      for ( i = 0; i <= 2; ++i )
+      {
+        current_object_in_rooms[i] = array_parametri[3 * i + 3] + 1;
+        checksum += 1982 * current_object_in_rooms[i];
+      }
+      current_object_in_rooms[3] = checksum;
+      if ( write(file, &buf, 24u) == 24 )       // Scrivo 24 byte, quindi il resto lo prendo dallo stack, in quanto "buf" ne occupa solo 4 essendo un intero
+      {
+        close(file);
+        printf("Preparing the archive...");
+        fflush(stdout);
+        sleep(1u);
+        printf(" signing it...");
+        fflush(stdout);
+        sleep(1u);
+        puts(" done!");
+      }
+      else
+      {
+        puts("Cannot save the game! :-O");
+        close(file);
+      }
+    }
+    else
+    {
+      printf("Cannot open %s for writing.\n", fileName);
+    }
+  }
+  else
+  {
+    puts("Usage: save <filename>");
+  }
+  return __readgsdword(0x14u) ^ v10;
+}
+
+
+
+Vediamo che salva 24 byte a partire dal "buf". Questa variabile però ne occupa solo 4 essendo un intero, quindi poi inizia a leggere dallo stack.
+
+  int buf; // [esp+24h] [ebp-24h] BYREF
+  int stanza_corrente; // [esp+28h] [ebp-20h]
+  _DWORD current_object_in_rooms[4];
+
+Quindi va a scrivere la stanza corrente e l'array "current_object_in_rooms" per raggiungere i 24 byte.
+
+L'array viene aggiornato in questo modo:
+
+      checksum = stanza_corrente;
+      for ( i = 0; i <= 2; ++i )
+      {
+        current_object_in_rooms[i] = array_parametri[3 * i + 3] + 1;
+        checksum += 1982 * current_object_in_rooms[i];
+      }
+      current_object_in_rooms[3] = checksum;
+
+Nelle prime 3 posizioni (0, 1, 2) viene salvata la presenza o meno dell'oggetto nella determinata stanza + 1 (se non fosse presente l'oggetto perchè lo abbiamo preso ci sarebbe scritto -42)
+
+  parameters[10] = __readgsdword(0x14u);
+  parameters[0] = 0;
+  parameters[1] = "key";
+  parameters[2] = "a key";
+  parameters[3] = 3;
+  parameters[4] = "rock";
+  parameters[5] = "a rock";
+  parameters[6] = 2;
+  parameters[7] = "flag";
+  parameters[8] = "a flag";
+  parameters[9] = 4;
+
+Infatti vediamo che iteriamo solamente nella posizione 3, 6 e 9.
+
+Infine come ultimo elemento dell'array metiamo una checksum costruita mentre si cotruivano i primi 3 elemnti dell'array (e che partiva dal numero della stanza in cui ci trovavamo IMPORTANTE).
+
+=====================
+
+A questo punto abbiamo tutti gli ingredienti, ci basta eseguire lo stesso algoritmo ma con dati custom dove noi aggiungiamo solamente:
+
+stanza_corrente = 4
+
+e creiamo un array di elementi da scrivere su file allo stesso identico modo:
+
+
+signature = -870790120    # Variabile "buf"
+
+array = [3,2,4]     # Sono tutti sommati +1 gli oggetti
+
+count = 4   # Parto dalla stanza 4
+for i in range(3):
+    array[i] = array[i] + 1
+    count+=1982*array[i]
+
+array.insert(0, signature)
+array.insert(1,4)   # Sto nella stanza del tesoro
+
+array.append(count)
+
+print(str(type(array)) + " " + str(array))
+
+
+Cioè:
+
+<class 'list'> [-870790120, 4, 4, 3, 5, 23788]
+
+
+A questo punto scriviamo su un file questo array dove ogni elemento è un intero a 32 bit little endian e il gioco è fatto.
+
+L'hexdump di questo array diventa:
+
+0000000 cc18 cc18 0004 0000 0004 0000 0003 0000
+0000010 0005 0000 5cec 0000                    
+0000018
+
+E avviando il gioco possiamo caricare il salvataggio, prendere la flag e analizzarla:
+
+
+-------------
+Wooden bridge
+-------------
+You're standing on a wooden bridge, and a stream of clear water flows beneath you. A slight breeze caresses your face.  To the north there seems to be a castle, to the west a lake.
+
+Exits: north, west
+Type "h" or "help" for help.
+> load treasure_room
+Loading from: treasure_room
+...done.
+-------------
+Treasure room
+-------------
+You are in an unexisting room (WAT?!?).
+
+There is a flag.
+Exits: 
+Type "h" or "help" for help.
+> take flag
+You picked a flag.
+> examine flag
+It's a flag.
+
+ccit{teleporting_4_Fun_and_Profit}
