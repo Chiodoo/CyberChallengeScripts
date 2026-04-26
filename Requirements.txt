@@ -1,0 +1,11 @@
+beautifulsoup4
+flask
+html5lib
+lxml
+pwntools
+pycryptodome
+randcrack
+requests
+z3-solver
+angr
+ROPgadget
