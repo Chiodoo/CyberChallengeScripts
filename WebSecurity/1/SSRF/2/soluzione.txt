@@ -1,0 +1,12 @@
+Hanno bannato i localhost diretti:
+
+- http://localhost/
+- http://127.0.0.1/
+
+Quindi ho provato ad usare il localhost 127.0.0.1 in notazione esadecimale:
+
+http://0x7f000001/get_flag.php --> CCIT{e0dd06ce49051c9d43bd01dbc4fbeb0e}
+
+Potevo usare anche altre notazioni:
+
+- http://[::ffff:7f00:1]/get_flag.php --> Specific IPv6
