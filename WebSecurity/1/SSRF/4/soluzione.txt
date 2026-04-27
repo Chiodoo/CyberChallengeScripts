@@ -1,0 +1,66 @@
+Guardiamo il sorgente che parsa l'url:
+
+<?php
+if(isset($_GET['source'])){
+    highlight_file(__FILE__);
+    return;
+}
+
+header("Content-Security-Policy: default-src 'none'; style-src cdnjs.cloudflare.com");
+function cidr_match($ip, $range){
+    list ($subnet, $bits) = explode('/', $range);
+    $ip = ip2long($ip);
+    $subnet = ip2long($subnet);
+    $mask = -1 << (32 - $bits);
+    $subnet &= $mask; // in case the supplied subnet was not correctly aligned
+    return ($ip & $mask) == $subnet;
+}
+
+if(isset($_GET['url']) && !is_array($_GET['url'])){
+    $url = $_GET['url'];
+    if (filter_var($url, FILTER_VALIDATE_URL) === FALSE) {
+        die('Not a valid URL');
+    }
+    $parsed = parse_url($url);
+    $host = $parsed['host'];
+    if (!in_array($parsed['scheme'], ['http','https'])){
+        die('Not a valid URL');
+    }
+
+    $true_ip = gethostbyname($host);
+    if(cidr_match($true_ip, '127.0.0.1/8') || cidr_match($true_ip, '0.0.0.0/32')){
+        die('Not a valid URL');
+    }
+    /*
+    Orange it's my new obsession
+    Yeah, Orange it's not even a question(mark)
+    Orange on the host of your gopher, cause
+    Orange is the bug you discovah
+    Orange as the ping on your server
+    Orange cause you are so very
+    Orange it's the color of parsers
+    A-cause curl it just goes with the setopt
+    */
+    $ch = curl_init($url);
+    curl_setopt ($ch, CURLOPT_FOLLOWLOCATION, 0);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    echo curl_exec($ch);
+    curl_close($ch);
+    return;
+}
+
+Possiamo sfruttare l'inconsistenza del parsing degli URL:
+Le funzioni di parsing e validazione degli url in php seguono lo standard URL e se ne fregano della partr username:password prima dell'hostname vero:
+schema://username:password@hostname
+
+Quindi va a validare solo l'hostname e se mettessi qualcosa come google.com allora è valido e fine.
+
+Invece cose come curl in php parsano dall'inizo dell'url fino alla fine dell'url, identificato con un #, \ , @....
+
+Quindi usando qualcosa del genere: http://foo@127.0.0.1:80@google.com/get_flag.php allora google.com viene validato e passa il controllo, mentre 127.0.0.1:80 viene visto come username:password per la validazione ma come un url valido per la curl che mi restituisce la flag
+
+http://foo@127.0.0.1:80@google.com/get_flag.php --> CCIT{c62e11538a15b4ab1c5fbb4e5b8fbd94}
+
+
+Thanks to Orange Tsai
+https://blackhat.com/docs/us-17/thursday/us-17-Tsai-A-New-Era-Of-SSRF-Exploiting-URL-Parser-In-Trending-Programming-Languages.pdf
