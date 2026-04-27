@@ -1,0 +1,7 @@
+Non sono riuscito ad usare nessun encoding o nome diverso per raggiungere localhost, quindi ho pensato al redirect, quindi ho usato un url-shortner per fare redirect verso "http://localhost/get_flag.php".
+
+Ho usato tinyUrl:
+
+https://tinyurl.com/ym4c74r8 --> http://localhost/get_flag.php --> CCIT{388d0c8b92b617986eb3ba95a07b7342}
+
+Per fare una cosa fatta bene ci sono tool appositi come r3dir: https://github.com/Horlad/r3dir
