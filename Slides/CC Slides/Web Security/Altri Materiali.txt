@@ -1,0 +1,8 @@
+- A simple bash guide. Very useful for Command Injections: https://mywiki.wooledge.org/BashGuide
+- Some web-programming related tutorial: https://www.w3schools.com/default.asp
+- A hands-on course on web-security: https://portswigger.net/web-security
+- A wiki-like site that contains various resource regarding different types of security vulnerabilities: https://owasp.org/www-community/attacks/
+- A very well-maintained blog with a lot of research about web security: https://portswigger.net/research
+- A list of writeups of vulnerabilities found on sites with bug bounties: https://hackerone.com/hacktivity
+- A list of CTF challenges writeups: https://ctftime.org/writeups
+- Blackhat archives are an excellent source of material. Browsing a bit, you can find research related to web security: https://blackhat.com/html/archives.html

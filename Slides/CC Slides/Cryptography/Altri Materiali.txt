@@ -1,0 +1,4 @@
+- Course Dan Boneh: Cryptography I: https://www.coursera.org/learn/crypto
+-  Book Dan Boneh, Victor Shoup: A Graduate Course in Applied Cryptography: https://crypto.stanford.edu/~dabo/cryptobook/draft_0_2.pdf
+- Cryptopals challenges: https://cryptopals.com/
+- Cryptohack challenges: https://cryptohack.org/
