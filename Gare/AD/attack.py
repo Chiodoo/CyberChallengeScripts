@@ -123,5 +123,5 @@ def exploit_TiCCket(ip: str) -> list[str]:
 # Liste of tuples (service_name, exploit_function)
 EXPLOITS = [
     ("TiCCket", exploit_TiCCket),
-    # ("serviceA", exploit_serviceA), # Rimetti questo se ti serve ancora
+    # ("serviceA", exploit_serviceA), # Da rimettere se serve ancora
 ]
