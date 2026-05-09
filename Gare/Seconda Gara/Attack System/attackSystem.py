@@ -8,7 +8,7 @@ import datetime
 
 # Team info CHANGE THIS
 TEAM_ID = 64
-TEAM_TOKEN = '904fa130adba8d8c862d3710f61ab7ac'
+TEAM_TOKEN = '173647db7aa74d5c6c9c80e5865b678f'
 
 # Constants
 VM_IP = f"10.60.{TEAM_ID}.1"
