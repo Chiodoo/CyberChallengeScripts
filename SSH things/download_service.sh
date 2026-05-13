@@ -10,10 +10,10 @@ mkdir -p "$DEST_LOCALE"
 echo "⬇️ Avvio del download dei servizi tramite SCP..."
 
 # Sostituisci /servizio_1, /servizio_2 ecc. con i percorsi reali delle tue cartelle
-scp -r root@"$IP_SERVER":/servizio_1 \
-       root@"$IP_SERVER":/servizio_2 \
-       root@"$IP_SERVER":/servizio_3 \
-       root@"$IP_SERVER":/servizio_4 \
+scp -r root@"$IP_SERVER":/root/servizio_1 \
+       root@"$IP_SERVER":/root/servizio_2 \
+       root@"$IP_SERVER":/root/servizio_3 \
+       root@"$IP_SERVER":/root/servizio_4 \
        "$DEST_LOCALE"/
 
 if [ $? -eq 0 ]; then
