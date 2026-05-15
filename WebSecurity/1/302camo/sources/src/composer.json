@@ -1,0 +1,10 @@
+{
+    "require": {
+        "twig/twig": "2.*"
+    },
+    "config": {
+        "audit": {
+            "block-insecure": false
+        }
+    }
+}
