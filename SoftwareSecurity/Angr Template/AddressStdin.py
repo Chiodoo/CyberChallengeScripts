@@ -12,6 +12,12 @@ def solve_addr_stdin(binary_path, win_addr, avoid_addr, max_len=20):
         
         # Passo il vettore simbolico allo stdin
         state = project.factory.entry_state(stdin=sym_input)
+
+        # Vincolo l'input a solo caratteri ASCII stampabili (è opzionale)
+        for i in range(length):
+            byte = sym_input.get_byte(i)
+            state.solver.add(byte >= 0x20)
+            state.solver.add(byte <= 0x7e)
         
         simgr = project.factory.simulation_manager(state)
         simgr.explore(find=win_addr, avoid=avoid_addr)

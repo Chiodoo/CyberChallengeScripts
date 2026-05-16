@@ -9,7 +9,7 @@ def solve_stdout_stdin(binary_path, success_string, avoid_string, max_len=20):
         sym_input = claripy.BVS('stdin_input', length * 8)
         
         state = project.factory.entry_state(stdin=sym_input)
-        simgr = project.factory.simulation_manager(state)
+
         
         # Funzioni custom per valutare lo stato
         def is_successful(state):
@@ -19,6 +19,15 @@ def solve_stdout_stdin(binary_path, success_string, avoid_string, max_len=20):
         def is_failed(state):
             stdout_output = state.posix.dumps(1) # 1 è il file descriptor di stdout
             return avoid_string.encode() in stdout_output
+        
+
+        # Vincolo l'input a solo caratteri ASCII stampabili (è opzionale)
+        for i in range(length):
+            byte = sym_input.get_byte(i)
+            state.solver.add(byte >= 0x20)
+            state.solver.add(byte <= 0x7e)
+        
+        simgr = project.factory.simulation_manager(state)
         
         # Passo le funzioni invece degli indirizzi
         simgr.explore(find=is_successful, avoid=is_failed)
