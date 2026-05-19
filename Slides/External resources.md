@@ -1,0 +1,18 @@
+# 📚 Risorse di Sicurezza e Penetration Testing
+
+Questo repository contiene una raccolta di risorse utili, writeup di CTF e guide alle configurazioni di sicurezza.
+
+## 🚩 CTF e Writeup
+
+* **[PicoCTF Writeups 2019](https://github.com/HHousen/PicoCTF-2019)** Una raccolta di soluzioni e spiegazioni (writeup) per le sfide dell'edizione 2019 di PicoCTF. Ottimo per imparare le basi della sicurezza informatica.
+
+## 🛠️ Payload e Cheatsheet
+
+* **[Payloads All The Things](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master)** Una lista esaustiva di payload utili per Web Application Security e Penetration Testing. Contiene metodologie e bypass per ogni tipo di vulnerabilità.
+
+## ⚙️ NGINX: Misconfiguration e Sicurezza
+
+Risorse e articoli per evitare le trappole più comuni durante la configurazione dei server NGINX.
+
+* **[Common NGINX Misconfigurations](https://www.comolho.com/post/common-nginx-misconfigurations)** Articolo di approfondimento sugli errori più frequenti nella configurazione di NGINX e su come possono essere sfruttati o mitigati.
+* **[NGINX Config Pitfalls (Web Archive)](https://web.archive.org/web/20240514122031/https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/)** Copia archiviata della pagina wiki ufficiale di NGINX che documenta le pratiche scorrette da evitare assolutamente nei file di configurazione.
