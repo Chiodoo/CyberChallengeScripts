@@ -10,6 +10,8 @@ Questo repository contiene una raccolta di risorse utili, writeup di CTF e guide
 
 * **[Payloads All The Things](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master)** Una lista esaustiva di payload utili per Web Application Security e Penetration Testing. Contiene metodologie e bypass per ogni tipo di vulnerabilità.
 
+* **[Pwntools Cheatsheet](https://corgi.rip/posts/pwntools-cheatsheet/)** Un cheatsheet con le principali funzioni di exploiting fornite da Pwntools.
+
 ## ⚙️ NGINX: Misconfiguration e Sicurezza
 
 Risorse e articoli per evitare le trappole più comuni durante la configurazione dei server NGINX.
