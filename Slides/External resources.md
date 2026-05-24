@@ -18,3 +18,6 @@ Risorse e articoli per evitare le trappole più comuni durante la configurazione
 
 * **[Common NGINX Misconfigurations](https://www.comolho.com/post/common-nginx-misconfigurations)** Articolo di approfondimento sugli errori più frequenti nella configurazione di NGINX e su come possono essere sfruttati o mitigati.
 * **[NGINX Config Pitfalls (Web Archive)](https://web.archive.org/web/20240514122031/https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/)** Copia archiviata della pagina wiki ufficiale di NGINX che documenta le pratiche scorrette da evitare assolutamente nei file di configurazione.
+
+## 🎯 Common Bypass Techniques
+* **[(CSP) Common Bypass Techniques for XSS](https://medium.com/@anandrishav2228/csp-common-bypass-techniques-fo-c890144e4432)** Articolo introduttivo all'exploit di CSP malconfigurate
