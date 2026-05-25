@@ -56,24 +56,28 @@ maybe = [
 
 
 # Left rotate di b di n bits
-def rotate_left(b, n):
+def rotate_left(b, n, d: int):
+    assert d % 8 == 0
 
-    shift = n % 8
+    shift = n % d
 
-    # Rotazione sinistra di n posizioni e maschera per tornare agli 8 bit
-    return ((b << shift) | (b >> (8 - shift))) & 0xFF
+    # Rotazione sinistra di n posizioni e maschera per tornare agli d bit
+    # return ((b << shift) | (b >> (d - shift))) & ((1 << d) - 1)
+    return ((b << shift) | (b >> (d - shift))) % (1 << d)
 
 # Right rotate di b di n bits
-def rotate_right(b, n):
-    shift = n % 8
+def rotate_right(b, n, d: int):
+    assert d % 8 == 0
     
-    # Rotazione destra di n posizioni e maschera per mantenere gli 8 bit
-    return ((b >> shift) | (b << (8 - shift))) & 0xFF
-
+    shift = n % d
+    
+    # Rotazione destra di n posizioni e maschera per mantenere gli d bit
+    # return ((b >> shift) | (b << (d - shift))) & ((1 << d) - 1)
+    return ((b >> shift) | (b << (d - shift))) % (1 << d)
 
 result = ""
 
 for i in range(len(maybe)):
-    result += chr(rotate_left(maybe[i],i))
+    result += chr(rotate_left(maybe[i],i,8))
 
 print(result)
