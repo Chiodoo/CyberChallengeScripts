@@ -1,0 +1,13 @@
+La flag costa troppo e ti attacchi.
+
+Puoi usare un proxy come burp per catturare la richesta di pagamento tramite payflag che come premio di registrazione ti da abbastanza soldi per comprati una flag.
+
+Questo perchè quando fai "BUY WITH PAYFLAG" ti fa un redirect a quella pagina e usi quel saldo. Non è possibile agire sull'HTML per sbloccare il bottone direttamente da flagify quindi basta comprare un item come "Alert" e vedremo:
+
+- Una POST a /list
+- Una GET a /pay?item=Alert
+- Una GET a /redirect?transaction=CODICEUNIVOCO&item=Alert
+
+Ci basta cambiare l'item da "Alert" a "Flag" e otterremo la flag mandando in porto l'operazione
+
+CCIT{g0go_fL4w_go_wr0ng}
