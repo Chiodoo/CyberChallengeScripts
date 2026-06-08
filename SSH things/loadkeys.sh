@@ -12,7 +12,7 @@ cat "$CART_CHIAVI"/*.pub | ssh root@"$IP_SERVER" '
 '
 
 if [ $? -eq 0 ]; then
-    echo "✅ Fatto! Tutte le chiavi sono state aggiunte."
+    echo "Tutte le chiavi sono state aggiunte."
 else
-    echo "❌ Errore durante la copia."
+    echo "Errore durante la copia."
 fi
