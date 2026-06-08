@@ -12,6 +12,8 @@ Questo repository contiene una raccolta di risorse utili, writeup di CTF e guide
 
 * **[Pwntools Cheatsheet](https://corgi.rip/posts/pwntools-cheatsheet/)** Un cheatsheet con le principali funzioni di exploiting fornite da Pwntools.
 
+* **[XSS Cheatsheet](https://cheatsheetseries.owasp.org/cheatsheets/XSS_Filter_Evasion_Cheat_Sheet.html)** Un cheatsheet con i principali metodi per eludere i filtri contro XSS.
+
 ## ⚙️ NGINX: Misconfiguration e Sicurezza
 
 Risorse e articoli per evitare le trappole più comuni durante la configurazione dei server NGINX.
