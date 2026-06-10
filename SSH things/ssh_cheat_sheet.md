@@ -35,5 +35,14 @@ A questo punto si può usare tale scorciatoia anche per le operazioni di copia d
 # Generazione chiavi 
 Su ambiente linux fate `ssh-keygen` (se non lo avete già fatto per qualsiasi motivo), vi genererà una chiave pubblica situata in `~/.ssh/id_ed25519.pub` avrò bisogno solo di quella per darvi accesso in futuro alle vm.<br>
 Ora dalla macchina linux da cui avete generato la chiave potrete accedere liberamente alle vm con `ssh utente@ip` oppure `ssh scorciatoia` (come visto prima) una volta configurate lato loro (non dovete pensarci voi).
-
-
+***
+# Local Port Forwarding
+Per creare un tunnel tra il nostro pc e la macchina remota possiamo usare:<br>
+`ssh -L [porta_locale]:[host_destinazione]:[porta_remota] [utente]@[server_ssh]`<br>
+Dove<br>
+- `[porta_locale]`: La porta che vuoi aprire sul tuo PC (es `8080`).
+- `[host_destinazione]`: L'indirizzo in cui gira il servizio, dal punto di vista del server SSH. Se il servizio si trova sullo stesso server a cui ti stai collegando in SSH, usa `localhost` o `127.0.0.1`.
+- `[porta_remota]`: La porta su cui il servizio è atualmente in ascolto sul server remoto (es. `3306` per un db, o `80` per un sito web).
+- `[utente]@[server_ssh]`: Le credenziali per accedere al server tramite SSH.<br>
+Per esempio se volessi connettermi alla porta remota `3306` sulla machina `192.168.1.50` e esporla sulla porta `8080` del mio pc dovrei fare:<br>
+`ssh -L 8080:localhost:3306 mario@192.168.1.50`
