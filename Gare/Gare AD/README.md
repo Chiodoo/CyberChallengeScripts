@@ -1,0 +1,1 @@
+All the exploits are made to work with the submitter (Submitter-Fromaggo)
