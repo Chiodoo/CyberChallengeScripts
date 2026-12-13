@@ -24,3 +24,6 @@ Risorse e articoli per evitare le trappole più comuni durante la configurazione
 
 ## 🎯 Common Bypass Techniques
 * **[(CSP) Common Bypass Techniques for XSS](https://medium.com/@anandrishav2228/csp-common-bypass-techniques-fo-c890144e4432)** Articolo introduttivo all'exploit di CSP malconfigurate
+
+## File Inclusion Attack Guide 2026
+* **[File Inclusion Attack Guide 2026](https://redteamguide.com/guides/file-inclusion-attack-guide-2026/)**
